@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Delete your data — iwishtorise</title>
+    <meta name="description" content="How to delete your personal data from the iwishtorise Instagram automation." />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="icon" href="avatar.jpg" />
+    <link rel="stylesheet" href="legal.css" />
+  </head>
+  <body>
+    <main class="legal">
+      <a class="back" href="./">← Back to iwishtorise links</a>
+      <h1>Delete your data</h1>
+      <p class="updated">How erasure works for the iwishtorise Instagram automation.</p>
+
+      <h2>Option 1 — Remove the app in Instagram/Facebook (immediate)</h2>
+      <div class="card">
+        <p>
+          In Instagram or Facebook settings, open <strong>Apps and websites / Business
+          integrations</strong>, select the iwishtorise app, and remove it. Meta
+          automatically notifies our deletion callback; your conversations,
+          deliveries, and identifiers are erased right away and you receive a
+          confirmation code to check below.
+        </p>
+      </div>
+
+      <h2>Option 2 — Email request (within 30 days)</h2>
+      <p>
+        Email <a href="mailto:elostudio.dev@gmail.com?subject=Data%20deletion%20request">elostudio.dev@gmail.com</a>
+        with subject “Data deletion request” and include the Instagram username
+        whose data should be deleted. We verify ownership of the account from
+        that email address on file or by a confirming comment, then erase the data.
+      </p>
+
+      <h2>What gets deleted</h2>
+      <ul>
+        <li>Your conversations and their states.</li>
+        <li>Your delivery records.</li>
+        <li>Identifiers in event records: your Instagram user ID, username, and stored webhook payloads are removed (rows become anonymous).</li>
+      </ul>
+      <p>
+        De-identified aggregate counts and a confirmation record containing no
+        identifiers may be retained. Data is also purged automatically after a
+        maximum of 180 days — see the <a href="privacy.html">Privacy Policy</a>.
+      </p>
+
+      <h2>Check a deletion confirmation</h2>
+      <p>
+        Enter the confirmation code you received (from Meta after removing the
+        app, or from us by email):
+      </p>
+      <form id="check-form">
+        <input type="text" id="code" placeholder="Confirmation code" autocomplete="off" aria-label="Confirmation code" />
+        <button type="submit">Check status</button>
+      </form>
+      <p class="statusline" id="result" role="status"></p>
+
+      <footer>
+        <a href="./">Link Hub</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="data-deletion.html">Delete your data</a>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        var form = document.getElementById("check-form");
+        var result = document.getElementById("result");
+        function fmt(ts) { return ts ? new Date(ts * 1000).toLocaleString() : "—"; }
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var code = document.getElementById("code").value.trim();
+          if (!code) { result.textContent = "Enter a confirmation code first."; return; }
+          result.textContent = "Checking…";
+          fetch("https://iwishtorise-social-automation.iwishtorise.workers.dev/api/data-deletion/status?code=" + encodeURIComponent(code))
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+            .then(function (x) {
+              if (!x.ok) {
+                result.innerHTML = '<span class="bad">No deletion request found for that code.</span>';
+              } else {
+                result.innerHTML =
+                  '<span class="ok">Status: ' + x.j.status + "</span><br>Requested: " + fmt(x.j.requested_at) +
+                  "<br>Completed: " + fmt(x.j.completed_at);
+              }
+            })
+            .catch(function () {
+              result.innerHTML = '<span class="bad">Could not reach the status service. Please try again.</span>';
+            });
+        });
+      })();
+    </script>
+  </body>
+</html>

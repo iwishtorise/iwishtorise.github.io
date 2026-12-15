@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — iwishtorise</title>
+    <meta name="description" content="Privacy policy for the iwishtorise Instagram automation and Link Hub." />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="icon" href="avatar.jpg" />
+    <link rel="stylesheet" href="legal.css" />
+  </head>
+  <body>
+    <main class="legal">
+      <a class="back" href="./">← Back to iwishtorise links</a>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: 15 December 2026</p>
+
+      <p>
+        This policy explains what personal data the iwishtorise Social Automation
+        (“the service”) processes, why, where it is stored, and how you can have
+        it deleted. The data controller is iwishtorise. Contact:
+        <a href="mailto:elostudio.dev@gmail.com">elostudio.dev@gmail.com</a>.
+      </p>
+
+      <h2>1. What the service does</h2>
+      <p>
+        When someone comments on an iwishtorise Instagram post, the service may —
+        through the official Meta Instagram API — send one private reply, then a
+        public reply, verify via the API whether the commenter follows the
+        account, and deliver a link to the iwishtorise Link Hub. It does not use
+        scraping, unofficial APIs, or your Instagram password, ever.
+      </p>
+
+      <h2>2. Data we receive and store</h2>
+      <ul>
+        <li>Your Instagram user ID (IGSID) and username, from Meta webhook events.</li>
+        <li>Comment and message identifiers, the text of comments and messages received by the webhook, and the media (post) identifiers involved.</li>
+        <li>The result of the follower check: a true/false/unknown value returned by Meta’s <code>is_user_follow_business</code> field.</li>
+        <li>Conversation state and delivery records (what was sent, when, and whether Meta accepted it).</li>
+        <li>Link Hub click records (which link slug was tapped, and when) when the tracking link is used.</li>
+        <li>Timestamps of the events above.</li>
+      </ul>
+      <p>
+        We do <strong>not store</strong> your password, payment data, or Meta access
+        tokens in the database. Credentials exist only as encrypted-at-rest secrets
+        in the hosting environment and are never shown in the dashboard.
+      </p>
+
+      <h2>3. Why we process it (purposes and legal bases)</h2>
+      <ul>
+        <li><strong>Operate the automation</strong> you interact with — responding to your comment and delivering the requested link. Legal basis: performance of the requested interaction and your consent when you comment/message.</li>
+        <li><strong>Verify follower status</strong> before delivering follower-only links, using only the value returned by Meta’s API. Legal basis: consent and legitimate interest in operating follow-gated content.</li>
+        <li><strong>Security and abuse prevention</strong> — deduplication of webhook events, rate limits, and ignoring the account’s own comments. Legal basis: legitimate interest.</li>
+        <li><strong>Aggregate metrics</strong> for the account owner (counts of comments, deliveries, clicks). Legal basis: legitimate interest.</li>
+      </ul>
+
+      <h2>4. Where data is stored</h2>
+      <p>
+        Data is stored in a Cloudflare D1 database (European region) operated by
+        Cloudflare, Inc., and processed by a Cloudflare Worker. Meta provides the
+        Instagram API data. This website (the Link Hub and these legal pages) is
+        hosted as static files on GitHub Pages. We do not sell personal data and
+        do not share it with advertisers or data brokers.
+      </p>
+
+      <h2>5. Retention</h2>
+      <p>
+        Personal data is retained for a maximum of <strong>180 days</strong>. A scheduled
+        daily process automatically purges events, deliveries, clicks, and finished
+        conversations older than that. Anonymized deletion-confirmation records
+        (with no identifiers) may be kept to prove a deletion request was honored.
+      </p>
+
+      <h2>6. Your rights (GDPR)</h2>
+      <p>Depending on your country of residence, you may have the right to:</p>
+      <ul>
+        <li>access the personal data we hold about you;</li>
+        <li>request rectification of inaccurate data;</li>
+        <li>request erasure (“right to be forgotten”);</li>
+        <li>restrict or object to processing;</li>
+        <li>receive your data in a portable format;</li>
+        <li>withdraw consent at any time (this stops future automated replies to you);</li>
+        <li>complain to your competent supervisory authority.</li>
+      </ul>
+
+      <h2>7. How to delete your data</h2>
+      <div class="card">
+        <p>
+          Fastest: remove the app from your Instagram/Facebook settings
+          (Settings → Apps and websites / Business integrations → remove
+          iwishtorise). Meta then notifies us automatically and your data is
+          erased immediately, with a confirmation code you can check on the
+          <a href="data-deletion.html">data deletion page</a>.
+          You can also email <a href="mailto:elostudio.dev@gmail.com?subject=Data%20deletion%20request">elostudio.dev@gmail.com</a>
+          with subject “Data deletion request” and your Instagram username;
+          we complete verified requests within 30 days (usually immediately).
+        </p>
+      </div>
+      <p>
+        Erasure deletes your conversations and delivery records and anonymizes
+        event rows (your username, user ID, and stored payloads are removed).
+        Aggregated, de-identified counts (e.g. total comments received) may remain.
+      </p>
+
+      <h2>8. Cookies and local storage</h2>
+      <p>
+        The Link Hub and these legal pages are static files and do not set
+        advertising or analytics cookies. The owner-only automation dashboard
+        (a separate application) stores its access token in your browser’s
+        local storage; it has no public users.
+      </p>
+
+      <h2>9. Changes</h2>
+      <p>
+        We may update this policy when the service changes. Material changes will
+        be reflected here with a new “last updated” date.
+      </p>
+
+      <h2>10. Contact</h2>
+      <p>
+        Questions about privacy or your data:
+        <a href="mailto:elostudio.dev@gmail.com">elostudio.dev@gmail.com</a>.
+      </p>
+
+      <footer>
+        <a href="./">Link Hub</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="data-deletion.html">Delete your data</a>
+      </footer>
+    </main>
+  </body>
+</html>

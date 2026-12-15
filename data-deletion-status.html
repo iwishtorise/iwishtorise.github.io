@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deletion status — iwishtorise</title>
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="icon" href="avatar.jpg" />
+    <link rel="stylesheet" href="legal.css" />
+  </head>
+  <body>
+    <main class="legal">
+      <a class="back" href="./">← Back to iwishtorise links</a>
+      <h1>Data deletion status</h1>
+      <p class="updated">Confirmation for iwishtorise Social Automation data erasure.</p>
+      <div class="card">
+        <p id="result" role="status">Checking your confirmation code…</p>
+      </div>
+      <p>
+        If you did not request this deletion, or need help, contact
+        <a href="mailto:elostudio.dev@gmail.com">elostudio.dev@gmail.com</a>.
+        See also <a href="data-deletion.html">how to delete your data</a>.
+      </p>
+      <footer>
+        <a href="./">Link Hub</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="data-deletion.html">Delete your data</a>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        var result = document.getElementById("result");
+        function fmt(ts) { return ts ? new Date(ts * 1000).toLocaleString() : "—"; }
+        var code = new URLSearchParams(location.search).get("code") || "";
+        if (!code) {
+          result.textContent = "No confirmation code was provided. Open this page from the link Meta sent you, or use the checker on the data deletion page.";
+          return;
+        }
+        fetch("https://iwishtorise-social-automation.iwishtorise.workers.dev/api/data-deletion/status?code=" + encodeURIComponent(code))
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (x) {
+            if (!x.ok) {
+              result.innerHTML = '<span class="bad">No deletion request found for that code.</span>';
+              return;
+            }
+            result.innerHTML =
+              '<span class="ok">Deletion status: ' + x.j.status + "</span><br>Requested: " + fmt(x.j.requested_at) +
+              "<br>Completed: " + fmt(x.j.completed_at) +
+              "<br>Your conversations, deliveries, and identifiers have been erased.";
+          })
+          .catch(function () {
+            result.innerHTML = '<span class="bad">Could not reach the status service. Please try again.</span>';
+          });
+      })();
+    </script>
+  </body>
+</html>
