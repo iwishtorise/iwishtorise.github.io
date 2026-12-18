@@ -28,6 +28,13 @@ window.IWISH_LINKS = {
           status: "active",
         },
         {
+          slug: "iphonedrive",
+          label: "iPhoneDrive",
+          description: "Experimental source release — mount an iPhone folder in Finder (macOS)",
+          url: "https://github.com/iwishtorise/iphonedrive", // Public repo, verified 2026-12-18.
+          status: "active",
+        },
+        {
           slug: "clearclass-ai",
           label: "ClearClass AI",
           description: "AI assistant for studying and learning",
@@ -69,7 +76,7 @@ window.IWISH_LINKS = {
           slug: "linkedin",
           label: "LinkedIn",
           description: "Professional profile",
-          url: "https://www.linkedin.com/in/iwishtorise", // TODO-VERIFY: LinkedIn blocks automated probes (HTTP 999 on 2026-12-14); owner confirm in browser.
+          url: "https://www.linkedin.com/in/fabio-fragoso-elostudio/", // Slug from the owner's previous profile README; LinkedIn blocks automated probes (HTTP 999) — owner confirm in browser.
           status: "active",
         },
         {
